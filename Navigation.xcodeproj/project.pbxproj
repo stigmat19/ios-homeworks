@@ -6,7 +6,16 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		9C0FEE792ED0A3A400A7CF5B /* ProfileViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0FEE782ED0A3A400A7CF5B /* ProfileViewController.swift */; };
+		9C0FEE7C2ED0A40800A7CF5B /* ProfileHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0FEE7B2ED0A40800A7CF5B /* ProfileHeaderView.swift */; };
+		9C0FEE7E2ED0AC1B00A7CF5B /* ProfileHeaderView_Previews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0FEE7D2ED0AC1B00A7CF5B /* ProfileHeaderView_Previews.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
+		9C0FEE782ED0A3A400A7CF5B /* ProfileViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewController.swift; sourceTree = "<group>"; };
+		9C0FEE7B2ED0A40800A7CF5B /* ProfileHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileHeaderView.swift; sourceTree = "<group>"; };
+		9C0FEE7D2ED0AC1B00A7CF5B /* ProfileHeaderView_Previews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileHeaderView_Previews.swift; sourceTree = "<group>"; };
 		9C8CEFB72E929C1300A4BACF /* Navigation.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Navigation.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -42,9 +51,20 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		9C0FEE7A2ED0A3CA00A7CF5B /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				9C0FEE782ED0A3A400A7CF5B /* ProfileViewController.swift */,
+				9C0FEE7B2ED0A40800A7CF5B /* ProfileHeaderView.swift */,
+				9C0FEE7D2ED0AC1B00A7CF5B /* ProfileHeaderView_Previews.swift */,
+			);
+			path = Profile;
+			sourceTree = "<group>";
+		};
 		9C8CEFAE2E929C1300A4BACF = {
 			isa = PBXGroup;
 			children = (
+				9C0FEE7A2ED0A3CA00A7CF5B /* Profile */,
 				9C8CEFB92E929C1300A4BACF /* Navigation */,
 				9C8CEFB82E929C1300A4BACF /* Products */,
 			);
@@ -132,6 +152,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9C0FEE7C2ED0A40800A7CF5B /* ProfileHeaderView.swift in Sources */,
+				9C0FEE7E2ED0AC1B00A7CF5B /* ProfileHeaderView_Previews.swift in Sources */,
+				9C0FEE792ED0A3A400A7CF5B /* ProfileViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
