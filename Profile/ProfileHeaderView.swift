@@ -13,7 +13,7 @@ class ProfileHeaderView: UIView {
         return imageView
     }()
 
-    private let nameLabel: UILabel = {
+    private let fullNameLabel: UILabel = {
         let label = UILabel()
         label.text = "Hipster Cat"
         label.font = UIFont.boldSystemFont(ofSize: 18)
@@ -22,7 +22,7 @@ class ProfileHeaderView: UIView {
         return label
     }()
 
-    private let subtitleLabel: UILabel = {
+    private let statusLabel: UILabel = {
         let label = UILabel()
         label.text = "Waiting for something..."
         label.font = UIFont.systemFont(ofSize: 14)
@@ -31,13 +31,20 @@ class ProfileHeaderView: UIView {
         return label
     }()
 
-    private let statusButton: UIButton = {
+    private let statusTextField: UITextField = {
+        let textField = UITextField()
+        textField.placeholder = "Enter new status"
+        textField.borderStyle = .roundedRect
+        textField.translatesAutoresizingMaskIntoConstraints = false
+        return textField
+    }()
+
+    private let setStatusButton: UIButton = {
         let button = UIButton(type: .system)
-        button.setTitle("Show status", for: .normal)
+        button.setTitle("Set status", for: .normal)
         button.setTitleColor(.white, for: .normal)
         button.backgroundColor = .systemBlue
         button.layer.cornerRadius = 10
-        // Тень
         button.layer.shadowOffset = CGSize(width: 4, height: 4)
         button.layer.shadowRadius = 4
         button.layer.shadowColor = UIColor.black.cgColor
@@ -46,29 +53,30 @@ class ProfileHeaderView: UIView {
         return button
     }()
 
-    // MARK: - Инициализация
     override init(frame: CGRect) {
         super.init(frame: frame)
-        
+
         addSubview(avatarImageView)
-        addSubview(nameLabel)
-        addSubview(subtitleLabel)
-        addSubview(statusButton)
+        addSubview(fullNameLabel)
+        addSubview(statusLabel)
+        addSubview(statusTextField)
+        addSubview(setStatusButton)
         setupConstraints()
-        statusButton.addTarget(self, action: #selector(buttonPressed), for: .touchUpInside)
+        setStatusButton.addTarget(self, action: #selector(buttonPressed), for: .touchUpInside)
     }
 
     required init?(coder: NSCoder) {
         super.init(coder: coder)
+
         addSubview(avatarImageView)
-        addSubview(nameLabel)
-        addSubview(subtitleLabel)
-        addSubview(statusButton)
+        addSubview(fullNameLabel)
+        addSubview(statusLabel)
+        addSubview(statusTextField)
+        addSubview(setStatusButton)
         setupConstraints()
-        statusButton.addTarget(self, action: #selector(buttonPressed), for: .touchUpInside)
+        setStatusButton.addTarget(self, action: #selector(buttonPressed), for: .touchUpInside)
     }
 
-    // MARK: - Constraints
     private func setupConstraints() {
         NSLayoutConstraint.activate([
             // Аватар
@@ -78,27 +86,30 @@ class ProfileHeaderView: UIView {
             avatarImageView.heightAnchor.constraint(equalToConstant: 140),
 
             // Имя
-            nameLabel.leadingAnchor.constraint(equalTo: avatarImageView.trailingAnchor, constant: 16),
-            nameLabel.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -16),
-            nameLabel.topAnchor.constraint(equalTo: safeAreaLayoutGuide.topAnchor, constant: 27),
+            fullNameLabel.leadingAnchor.constraint(equalTo: avatarImageView.trailingAnchor, constant: 16),
+            fullNameLabel.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -16),
+            fullNameLabel.topAnchor.constraint(equalTo: safeAreaLayoutGuide.topAnchor, constant: 27),
 
-            // Подпись
-            subtitleLabel.leadingAnchor.constraint(equalTo: avatarImageView.trailingAnchor, constant: 16),
-            subtitleLabel.topAnchor.constraint(equalTo: nameLabel.bottomAnchor, constant: 0),
-            subtitleLabel.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -16),
+            // Текущий статус (лейбл)
+            statusLabel.leadingAnchor.constraint(equalTo: avatarImageView.trailingAnchor, constant: 16),
+            statusLabel.topAnchor.constraint(equalTo: fullNameLabel.bottomAnchor, constant: 0),
+            statusLabel.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -16),
 
-            // Кнопка
-            statusButton.leadingAnchor.constraint(equalTo: safeAreaLayoutGuide.leadingAnchor, constant: 16),
-            statusButton.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -16),
-            statusButton.topAnchor.constraint(equalTo: avatarImageView.bottomAnchor, constant: 16),
-            statusButton.heightAnchor.constraint(equalToConstant: 50),
-            
-            subtitleLabel.bottomAnchor.constraint(equalTo: statusButton.topAnchor, constant: 34),
+            // Поле ввода нового статуса
+            statusTextField.leadingAnchor.constraint(equalTo: safeAreaLayoutGuide.leadingAnchor, constant: 16),
+            statusTextField.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -16),
+            statusTextField.topAnchor.constraint(equalTo: avatarImageView.bottomAnchor, constant: 16),
+            statusTextField.heightAnchor.constraint(equalToConstant: 34),
+
+            // Кнопка установки статуса
+            setStatusButton.leadingAnchor.constraint(equalTo: safeAreaLayoutGuide.leadingAnchor, constant: 16),
+            setStatusButton.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -16),
+            setStatusButton.topAnchor.constraint(equalTo: statusTextField.bottomAnchor, constant: 16),
+            setStatusButton.heightAnchor.constraint(equalToConstant: 50)
         ])
     }
 
-    // MARK: - Кнопка
     @objc private func buttonPressed() {
-        print(subtitleLabel.text ?? "")
+        print(statusLabel.text ?? "")
     }
 }
