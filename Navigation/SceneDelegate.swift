@@ -20,15 +20,15 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         let feedViewController = FeedViewController()
         feedViewController.view.backgroundColor = .systemCyan
         
-        let profileViewController = ProfileViewController()
-        profileViewController.view.backgroundColor = .systemBlue
+        let logInViewController = LogInViewController()
+        logInViewController.view.backgroundColor = .systemBlue
         
         let tabBarController = UITabBarController()
         
         feedViewController.tabBarItem = UITabBarItem(title: "Лента", image: UIImage(systemName: "house"), tag: 0)
-        profileViewController.tabBarItem = UITabBarItem(title: "Профиль", image: UIImage(systemName: "person"), tag: 1)
+        logInViewController.tabBarItem = UITabBarItem(title: "Профиль", image: UIImage(systemName: "person"), tag: 1)
         
-        let controllers = [feedViewController, profileViewController]
+        let controllers = [feedViewController, logInViewController]
 
         tabBarController.viewControllers = controllers.map{
             UINavigationController(rootViewController: $0)
