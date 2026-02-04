@@ -21,7 +21,6 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         feedViewController.view.backgroundColor = .systemCyan
         
         let profileViewController = ProfileViewController()
-        profileViewController.view.backgroundColor = .systemBlue
         
         let tabBarController = UITabBarController()
         
